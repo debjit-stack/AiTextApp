@@ -27,6 +27,8 @@ const ChatWindow = ({ activeChatId, messages, setMessages, onFirstMessage, sugge
     setIsLoading(true);
 
     try {
+      // --- THE FIX ---
+      // Pass both the messageText and the activeChatId to the API
       const data = await generateTextAPI(messageText, activeChatId);
       const aiMessage = { sender: 'ai', text: data.generatedText };
       setMessages((prev) => [...prev, aiMessage]);
@@ -86,8 +88,6 @@ const ChatWindow = ({ activeChatId, messages, setMessages, onFirstMessage, sugge
       <div className="chat-input-container">
         {showQuickActions && (
           <div className="quick-actions">
-            {/* --- THE FIX --- */}
-            {/* Ensure suggestions is an array before trying to map it */}
             {Array.isArray(suggestions) && suggestions.map((text, index) => (
               <div key={index} className="quick-action" onClick={() => handleQuickAction(text)}>
                 {text}
