@@ -22,7 +22,7 @@ const groupChatsByDate = (chatList) => {
 
   chatList.forEach(chat => {
     // Use lastUpdated from backend, fallback to now for new chats
-    const chatDate = new Date(chat.lastUpdated || Date.now());
+    const chatDate = new Date(chat.lastUpdated || Date.now()); 
     if (chatDate >= today) {
       groups.Today.push(chat);
     } else if (chatDate >= yesterday) {
@@ -45,9 +45,13 @@ const Sidebar = ({ chatList, onNewChat, onSelectChat, onDeleteChat, activeChatId
   const [searchTerm, setSearchTerm] = useState('');
 
   const filteredChats = useMemo(() => {
-    if (!chatList) return [];
+    // --- THE FIX ---
+    // Ensure chatList is an array before trying to filter it.
+    if (!Array.isArray(chatList)) {
+      return [];
+    }
     return chatList.filter(chat =>
-      // THE FIX: Check if chat.title exists before calling toLowerCase()
+      // Check if chat.title exists before calling toLowerCase()
       chat && chat.title && chat.title.toLowerCase().includes(searchTerm.toLowerCase())
     );
   }, [chatList, searchTerm]);

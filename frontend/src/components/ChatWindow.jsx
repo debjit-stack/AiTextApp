@@ -86,7 +86,9 @@ const ChatWindow = ({ activeChatId, messages, setMessages, onFirstMessage, sugge
       <div className="chat-input-container">
         {showQuickActions && (
           <div className="quick-actions">
-            {suggestions.map((text, index) => (
+            {/* --- THE FIX --- */}
+            {/* Ensure suggestions is an array before trying to map it */}
+            {Array.isArray(suggestions) && suggestions.map((text, index) => (
               <div key={index} className="quick-action" onClick={() => handleQuickAction(text)}>
                 {text}
               </div>
